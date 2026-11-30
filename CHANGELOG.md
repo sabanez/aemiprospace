@@ -1,6 +1,11 @@
 # Changelog
 
 ## 2026-11-30
+- Se versiona el mu-plugin `wp-content/mu-plugins/aemi-profile-step2.php` (formulario "perfil paso 2": puerta
+  de redireccion, restriccion de campos de Profile Builder y adaptador `profile_builder_edit` para
+  hubspot-mapper). Hasta ahora estaba sin seguir y habia que subirlo a mano. Solo se versiona ese fichero:
+  `mu-plugins/` tambien contiene `mu-plugin-envixo-custom-fields.php`, que no es del proyecto, asi que se anade
+  por ruta y no la carpeta entera. Se anade `*.OLD.php` al `.gitignore`.
 - aemi-env: modal de primer acceso (`core/first-access-login-steps-modal.php`).
   Los pasos 1 y 2 (tipo de interes y areas de interes) los sustituye el formulario "perfil paso 2"
   (mu-plugin `aemi-profile-step2.php`, fuera de git). La modal no se muestra mientras el usuario este en

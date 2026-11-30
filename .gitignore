@@ -23,3 +23,7 @@ wp-config.php
 # Basura del sistema / shell
 .DS_Store
 .bash_history
+
+# Copias de respaldo de ficheros PHP (un .OLD.php dentro de mu-plugins/ se carga como mu-plugin
+# y provoca avisos de constantes duplicadas)
+*.OLD.php
