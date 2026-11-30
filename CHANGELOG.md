@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-11-30
+- aemi-env: modal de primer acceso (`core/first-access-login-steps-modal.php`).
+  Los pasos 1 y 2 (tipo de interes y areas de interes) los sustituye el formulario "perfil paso 2"
+  (mu-plugin `aemi-profile-step2.php`, fuera de git). La modal no se muestra mientras el usuario este en
+  el paso 1 o 2, y solo la ven los usuarios de nuevo registro (metadato `aemi_step2_required = 1`);
+  los usuarios anteriores se dan por validos. Al completar el paso 2 el usuario continua en el paso 3
+  (mensaje) y 4 (video).
+  Efecto: ya no se disparan `activecampaign_update_insterest_type` ni `activecampaign_update_insterest`,
+  por lo que el snippet `custom-hubspot-integration/first-access-interests.php` deja de ejecutarse.
+- aemi-env: sincronizacion de "Newsletter mensual" (Mis envios) con el campo de Profile Builder
+  `quiero_estar_informado_1` en los dos sentidos
+  (`core/subscriptions/sync-newsletter-with-profile.php`). Cada cambio del campo se envia tambien a
+  HubSpot (`subscription_to_aemi_news`, valores Yes/No) al final de la peticion y una vez por usuario;
+  no se envia en WP-CLI ni con `WP_IMPORTING` (filtro `aemi_newsletter_send_to_hubspot` para desactivarlo).
+  Los usuarios antiguos se inicializan desde el perfil solo si nunca han guardado "Mis envios".
+  No se dispara ActiveCampaign cuando el cambio viene del perfil.
+
 ## 2026-11-19
 - aemi-env: pagina de registro (`template-page-register.php` + `assets/css/styles.css`).
   Panel azul lateral sin triangulo ni cruces, con el logo AEMI (blanco/naranja) centrado arriba

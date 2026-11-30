@@ -603,6 +603,19 @@ if (!class_exists('AEMIFirstAccessLoginStepsModal')) {
             if (is_user_logged_in()) {
                 $user_viewed_presentation = AEMIFirstAccessLoginStepsModal::user_viewed_presentation();
 
+                // Los pasos 1 y 2 (tipo de interes y areas de interes) los sustituye el formulario
+                // "perfil paso 2" (mu-plugin aemi-profile-step2.php), que al completarse deja al usuario
+                // en el paso 3. Mientras el usuario este en 1 o 2, el modal no se muestra.
+                if (self::get_user_current_step(get_current_user_id()) < 3) {
+                    return;
+                }
+
+                // El modal (pasos 3 y 4) solo lo ven los usuarios de nuevo registro, marcados por el
+                // mu-plugin aemi-profile-step2.php. Los usuarios anteriores se dan por validos.
+                if (get_user_meta(get_current_user_id(), 'aemi_step2_required', true) !== '1') {
+                    return;
+                }
+
                 // case user not viewed modal of first step login, show to user
                 if ($user_viewed_presentation == false) {
                     add_filter('body_class', [$this, 'add_class_in_body']);
