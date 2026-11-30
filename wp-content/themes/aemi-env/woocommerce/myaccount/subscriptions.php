@@ -31,6 +31,7 @@ if ($data == false) {
                         <ul>
                         
                             <?php foreach (aemi_subscriptions_options() as $key => $value) { ?>
+                                <?php if (!empty($value['hidden'])) { continue; } ?>
                                 <li class="singleActionList">
                                     <div class="leftAction">
                                         <h5><?php echo $value['name']; ?></h5>
@@ -49,9 +50,6 @@ if ($data == false) {
                                                     echo '¿Le gustaría recibir nuestro boletín mensual directamente en su correo registrado? Enviamos principalmente datos para...';
                                                     break;
 
-                                                case 'newsletter_icomi':
-                                                    echo 'En este envío especial se comparten todas las informaciones relacionadas con la próxima edición de ICoMI.';
-                                                    break;
                                             }
 
                                 ?>

@@ -33,6 +33,14 @@ if (!class_exists('AemiCustomerSubscriptions')) {
             $user = get_current_user_id();
             parse_str($_POST['data'], $data);
             $data = array_values($data);
+
+            // "Recordatorios formaciones" no se muestra en el formulario: siempre toma el mismo valor
+            // que "Newsletter mensual".
+            if (isset($data[0]) && is_array($data[0]) && in_array('newsletter_mensual', $data[0], true)
+                && !in_array('newsletter_formaciones', $data[0], true)) {
+                $data[0][] = 'newsletter_formaciones';
+            }
+
             $data_compare = array_values($data);
 
 

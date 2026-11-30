@@ -16,6 +16,19 @@
   no se envia en WP-CLI ni con `WP_IMPORTING` (filtro `aemi_newsletter_send_to_hubspot` para desactivarlo).
   Los usuarios antiguos se inicializan desde el perfil solo si nunca han guardado "Mis envios".
   No se dispara ActiveCampaign cuando el cambio viene del perfil.
+- aemi-env: "Mis envios" (`woocommerce/myaccount/subscriptions.php`) solo muestra "Newsletter mensual".
+  "Recordatorios formaciones" deja de mostrarse (`'hidden' => true` en `aemi_subscriptions_options()`) y
+  siempre toma el mismo valor que la newsletter mensual: al guardar "Mis envios"
+  (`ajax_customer_subscriptions.php`) y al sincronizar desde el perfil. Se mantiene como opcion, por lo que
+  sus acciones `aemi_customer_subscriptions__newsletter_formaciones_active/_cancel` (ActiveCampaign) se siguen
+  disparando. Se elimina "Newsletter ICoMI": desaparecen sus acciones
+  `aemi_customer_subscriptions__newsletter_icomi_*` y, si hay reglas de ActiveCampaign configuradas sobre ellas,
+  quedan sin efecto. Los datos ya guardados en `customer_subscriptions` no se migran en masa.
+- aemi-env: se oculta la pestana "Mis intereses" del menu de Mi cuenta
+  (`aemi_reorder_my_account_menu()` en `core/woocommerce/woocommerce_general_filters_replace_and_remove.php`),
+  porque ese dato se rellenó con anterioridad. No se elimina: para volver a mostrarla,
+  `add_filter( 'aemi_show_my_account_interests_tab', '__return_true' );`. El endpoint `interests`, su
+  plantilla y `core/interests/` siguen intactos (la URL directa `/mi-cuenta/interests/` sigue respondiendo).
 
 ## 2026-11-19
 - aemi-env: pagina de registro (`template-page-register.php` + `assets/css/styles.css`).

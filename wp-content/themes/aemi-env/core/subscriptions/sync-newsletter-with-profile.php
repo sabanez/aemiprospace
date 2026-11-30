@@ -8,6 +8,7 @@
  *    campo del perfil en su valor "si" / "no".
  *  - Perfil -> Mis envios: cuando cambia el metadato quiero_estar_informado_1 (registro, edicion de
  *    perfil, wp-admin, importaciones) se anade o quita newsletter_mensual de `customer_subscriptions`.
+ *    "Recordatorios formaciones" (newsletter_formaciones) va acoplada: siempre con el mismo valor.
  *  - Usuarios antiguos: si nunca han guardado "Mis envios" (no existe `customer_subscriptions`) y su
  *    campo del perfil es "si", se inicializa al abrir la pagina para que no aparezca como "No".
  *
@@ -33,6 +34,11 @@ if (!defined('AEMI_NEWSLETTER_OPTION_ID')) {
 }
 if (!defined('AEMI_NEWSLETTER_PROFILE_META')) {
     define('AEMI_NEWSLETTER_PROFILE_META', 'quiero_estar_informado_1');
+}
+// Opciones de "Mis envios" que siempre tienen el mismo valor que el campo del perfil.
+// "Recordatorios formaciones" no se muestra en la pagina y sigue a la newsletter mensual.
+if (!defined('AEMI_NEWSLETTER_LINKED_IDS')) {
+    define('AEMI_NEWSLETTER_LINKED_IDS', 'newsletter_mensual,newsletter_formaciones');
 }
 // Propiedad de contacto en HubSpot (enumeracion con valores exactos "Yes" / "No").
 if (!defined('AEMI_NEWSLETTER_HS_PROP')) {
@@ -138,16 +144,19 @@ function aemi_newsletter_sync_profile_to_subscriptions($user_id, $value = null, 
         return;
     }
 
+    $linked  = explode(',', AEMI_NEWSLETTER_LINKED_IDS);
     $current = aemi_customer_subscriptions_get($user_id);
-    $has     = in_array(AEMI_NEWSLETTER_OPTION_ID, $current, true);
-    if ($wants === $has) {
+    $present = array_intersect($linked, $current);
+
+    // Coherente = todas las opciones acopladas marcadas (si quiere) o ninguna (si no quiere).
+    if ($wants ? count($present) === count($linked) : count($present) === 0) {
         return;
     }
 
     $running = true;
     $new = $wants
-        ? array_merge($current, array(AEMI_NEWSLETTER_OPTION_ID))
-        : array_values(array_diff($current, array(AEMI_NEWSLETTER_OPTION_ID)));
+        ? array_merge($current, $linked)
+        : array_values(array_diff($current, $linked));
     aemi_customer_subscriptions_set($user_id, $new);
     $running = false;
 }

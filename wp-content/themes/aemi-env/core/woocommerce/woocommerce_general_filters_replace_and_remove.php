@@ -37,17 +37,15 @@ function aemi_subscriptions_options(){
         ],
         'newsletter_formaciones' => [
             'id' => 'newsletter_formaciones',
-            'name' => __( 'Recordatorios formaciones', AEMI_TEXT_DOMAIN )
+            'name' => __( 'Recordatorios formaciones', AEMI_TEXT_DOMAIN ),
+            // No se muestra en "Mis envios": siempre toma el mismo valor que 'newsletter_mensual'
+            // (ver core/subscriptions/ajax_customer_subscriptions.php y sync-newsletter-with-profile.php).
+            'hidden' => true,
         ],
 //        'recordation_helpmi' => [
 //            'id' => 'recordation_helpmi',
 //            'name' => __( 'Recordatorio HelpMI', AEMI_TEXT_DOMAIN )
 //        ],
-        'newsletter_icomi' => [
-            'id' => 'newsletter_icomi',
-//            'name' => __( 'Newsletter ICoMI - Congreso Internacional de MI', AEMI_TEXT_DOMAIN )
-            'name' => __( 'Newsletter ICoMI - Congreso Internacional de Microinmunoterapia', AEMI_TEXT_DOMAIN )
-        ]
     ];
 }
 
@@ -82,12 +80,20 @@ function aemi_reorder_my_account_menu() {
     $newtaborder = array(
         'edit-account' => __( 'Mis datos', 'woocommerce' ),
         'edit-address' => __('Dirección', AEMI_TEXT_DOMAIN),
-        'interests' => __( 'Mis intereses', AEMI_TEXT_DOMAIN ),
-//        'interests' => __( 'Mis intereses', AEMI_TEXT_DOMAIN ),
-        //'orders' => __( 'Mis pagos', 'woocommerce' ),
-        AEMICustomizeSimpleMembership__CustomPageInWoo::$simpleMembershipWooSlug => __( 'Mis pagos', 'woocommerce' ),
-        'subscriptions' => __( 'Envíos', AEMI_TEXT_DOMAIN ),
     );
+
+    // Pestaña "Mis intereses": OCULTA, no eliminada. Los intereses se rellenaron con anterioridad.
+    // Para volver a mostrarla basta con que este filtro devuelva true, por ejemplo con:
+    //     add_filter( 'aemi_show_my_account_interests_tab', '__return_true' );
+    // o cambiando el valor por defecto (false) de la linea siguiente. El endpoint, la plantilla
+    // (woocommerce/myaccount/interests.php) y core/interests/ siguen intactos.
+    if ( apply_filters( 'aemi_show_my_account_interests_tab', false ) ) {
+        $newtaborder['interests'] = __( 'Mis intereses', AEMI_TEXT_DOMAIN );
+    }
+
+    //'orders' => __( 'Mis pagos', 'woocommerce' ),
+    $newtaborder[ AEMICustomizeSimpleMembership__CustomPageInWoo::$simpleMembershipWooSlug ] = __( 'Mis pagos', 'woocommerce' );
+    $newtaborder['subscriptions'] = __( 'Envíos', AEMI_TEXT_DOMAIN );
 
     return $newtaborder;
 }
