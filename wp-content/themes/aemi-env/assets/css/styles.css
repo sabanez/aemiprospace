@@ -10429,3 +10429,33 @@ body {
     position: absolute;
     right: 0
 }
+.AemiProBanner {
+  padding: 0px 20px;
+  margin: 70px auto;
+}
+.AemiProBanner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+@media (max-width: 767px) {
+  .AemiProBanner img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: 85% center;
+  }
+}
+.AemiProBannerAction {
+  text-align: center;
+  margin-top: 20px;
+}
+.AemiProBannerAction .btn-primary {
+  display: inline-flex;
+  width: auto;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0;
+  white-space: nowrap;
+}

@@ -332,6 +332,16 @@ $eventos_presenciales = new WP_Query($args);
             </div>
 			
         </section>
+        <!-- Banner farmacias espacio pro -->
+        <section class="AemiProBanner">
+            <div class="SuggestionWrapperHeading">
+                <h4>Contenido para farmacias</h4>
+            </div>
+            <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/banner-farmacias-espacio-pro-aemi.webp'); ?>" alt="Manuales de uso por fórmula, guías prácticas para el mostrador, protocolos de recomendación, webinarios formativos y casos de mostrador" width="2400" height="640" loading="lazy">
+            <div class="AemiProBannerAction">
+                <a href="https://prospace.aemi.es/wikimi/?category=farmacias" class="btn-primary flex">Acceder al contenido</a>
+            </div>
+        </section>
         <!-- Suggestions section -->
         <?php
         $args = [

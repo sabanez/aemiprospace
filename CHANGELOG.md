@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-18
+- aemi-env: portada del area privada (`front-page.php`). Nueva seccion `AemiProBanner` debajo de
+  `WrapperSection`/`HeroCards`: titulo "Contenido para farmacias", banner de farmacias (WebP en
+  `assets/images/banner-farmacias-espacio-pro-aemi.webp`, adaptable; en movil se recorta al texto) y boton
+  "Acceder al contenido" hacia `https://prospace.aemi.es/wikimi/?category=farmacias`. Estilos al final de
+  `assets/css/styles.css`.
+
 ## 2026-11-30
 - Se versiona el mu-plugin `wp-content/mu-plugins/aemi-profile-step2.php` (formulario "perfil paso 2": puerta
   de redireccion, restriccion de campos de Profile Builder y adaptador `profile_builder_edit` para
